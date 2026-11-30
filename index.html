@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pospolite — техника, которая делает больше.">
+  <title>Pospolite — техника для твоего мира</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">Новый взгляд на привычную технику <span>✦</span> Pospolite</div>
+  <header class="header">
+    <a class="logo" href="#" aria-label="Pospolite home">pospolite<span>.</span></a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="active" href="#home">Главная</a><a href="#catalog">Каталог</a><a href="#about">О проекте</a>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Поиск"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+      <button class="icon-btn" id="themeBtn" aria-label="Переключить тему"><svg viewBox="0 0 24 24"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42M18.36 5.64l-1.42 1.42m-9.88 9.88-1.42 1.42"/><circle cx="12" cy="12" r="4"/></svg></button>
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Корзина"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="9.5" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="cart-count">0</span></button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Открыть меню"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> ТЕХНОЛОГИИ. ПРОСТО. ПО-НОВОМУ.</p>
+        <h1>Техника для<br>твоего <span>мира.</span></h1>
+        <p class="hero-sub">Всё, что нужно. Ничего лишнего.<br>Выбирай устройства, которые вдохновляют.</p>
+        <a class="primary-btn" href="#catalog">Исследовать каталог <span>↗</span></a>
+        <div class="hero-meta"><span><i></i> Подборка недели</span><span>01 / 03</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="art-glow"></div>
+        <div class="hero-tag">NEW COLLECTION<br><strong>2026</strong></div>
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30a?auto=format&fit=crop&w=1100&q=85" alt="Наушники в минималистичном стиле">
+        <div class="art-caption"><span>Sound, reimagined.</span><span>01 — AUDIO</span></div>
+      </div>
+    </section>
+    <section class="categories section" aria-labelledby="category-title">
+      <div class="section-head"><div><p class="eyebrow">НАЧНИ СВОЙ ПОИСК</p><h2 id="category-title">Что ищешь?</h2></div><a class="text-link" href="#catalog">Все категории ↗</a></div>
+      <div class="category-grid">
+        <a class="category-card" href="#catalog" data-category="audio"><span class="category-number">01</span><span class="category-icon">♫</span><span class="category-name">Аудио</span><span class="category-arrow">↗</span></a>
+        <a class="category-card" href="#catalog" data-category="smartphones"><span class="category-number">02</span><span class="category-icon">▣</span><span class="category-name">Смартфоны</span><span class="category-arrow">↗</span></a>
+        <a class="category-card" href="#catalog" data-category="computers"><span class="category-number">03</span><span class="category-icon">⌘</span><span class="category-name">Компьютеры</span><span class="category-arrow">↗</span></a>
+        <a class="category-card" href="#catalog" data-category="accessories"><span class="category-number">04</span><span class="category-icon">⌁</span><span class="category-name">Аксессуары</span><span class="category-arrow">↗</span></a>
+      </div>
+    </section>
+    <section class="catalog section" id="catalog">
+      <div class="section-head"><div><p class="eyebrow">ВЫБРАНО POSPOLITE</p><h2>Популярное</h2></div><div class="catalog-controls"><button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="audio">Аудио</button><button class="filter" data-filter="smartphones">Смартфоны</button><button class="filter" data-filter="computers">Компьютеры</button></div></div>
+      <div class="product-grid" id="productGrid">
+        <article class="product-card" data-category="audio"><div class="product-image"><span class="product-label">ХИТ</span><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30a?auto=format&fit=crop&w=700&q=80" alt="Наушники"><button class="quick-add" data-product="Studio Headphones">+</button></div><div class="product-info"><div><h3>Studio Headphones</h3><p>Беспроводные · Audio</p></div><strong>€ 129</strong></div></article>
+        <article class="product-card" data-category="smartphones"><div class="product-image"><span class="product-label">NEW</span><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80" alt="Смартфон"><button class="quick-add" data-product="Nova Phone">+</button></div><div class="product-info"><div><h3>Nova Phone</h3><p>128 GB · Smartphone</p></div><strong>€ 699</strong></div></article>
+        <article class="product-card" data-category="computers"><div class="product-image"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80" alt="Ноутбук"><button class="quick-add" data-product="Air Laptop">+</button></div><div class="product-info"><div><h3>Air Laptop</h3><p>16 GB · Laptop</p></div><strong>€ 1 199</strong></div></article>
+        <article class="product-card" data-category="accessories"><div class="product-image"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80" alt="Часы"><button class="quick-add" data-product="Minimal Watch">+</button></div><div class="product-info"><div><h3>Minimal Watch</h3><p>Smart · Accessory</p></div><strong>€ 249</strong></div></article>
+      </div>
+    </section>
+    <section class="about section" id="about"><div class="about-mark">p.</div><div><p class="eyebrow">НЕ ПРОСТО МАГАЗИН</p><h2>Открытый проект.<br><span>Новый подход.</span></h2><p class="about-text">Pospolite — эксперимент над тем, каким может быть современный магазин техники. Проект развивается открыто, вместе с сообществом.</p><a class="text-link" href="https://github.com/swittyy/pospolite" target="_blank" rel="noreferrer">Смотреть проект на GitHub ↗</a></div></section>
+  </main>
+  <footer class="footer"><a class="logo" href="#">pospolite<span>.</span></a><span>Техника для твоего мира.</span><span>© 2026 Pospolite · GPL-3.0</span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="search-overlay" id="searchOverlay"><div class="search-box"><input id="searchInput" placeholder="Найти устройство..." aria-label="Поиск устройств"><button id="closeSearch" aria-label="Закрыть">✕</button></div></div>
+  <script src="script.js"></script>
+</body>
+</html>
