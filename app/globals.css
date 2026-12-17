@@ -76,3 +76,29 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+.logo-mark { display: inline-flex; align-items: baseline; }
+.logo-word { display: inline-flex; }
+.logo-letter {
+  display: inline-block;
+  animation: logo-flicker 2.8s ease-in-out infinite;
+  animation-delay: var(--unused, 0ms);
+}
+.logo-suffix {
+  display: inline-block;
+  animation: logo-cursor 1.15s steps(2, end) infinite;
+}
+@keyframes logo-flicker {
+  0%, 82%, 100% { opacity: 1; transform: translateY(0); text-shadow: 0 0 0 transparent; }
+  84% { opacity: .72; transform: translateY(-1px); text-shadow: 2px 0 #888; }
+  86% { opacity: 1; transform: translateY(0); text-shadow: -2px 0 #aaa; }
+  88% { opacity: .82; }
+  90% { opacity: 1; text-shadow: 0 0 8px rgba(255,255,255,.55); }
+}
+@keyframes logo-cursor {
+  0%, 48% { opacity: 1; }
+  50%, 100% { opacity: .35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-letter, .logo-suffix { animation: none; }
+}
