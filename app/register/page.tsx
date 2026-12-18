@@ -4,19 +4,27 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, UserRound } from "lucide-react";
 
-function PixelComputer() {
+function BlackHoleAscii() {
+  const art = [
+    "        .  *       .",
+    "     .   .:::::.   *",
+    "   *   .:::::::::.",
+    "      .::#######::.",
+    "  .  .::#########::.  .",
+    "    .::###########::.",
+    "     '::#########::'",
+    "       '::#####::'   *",
+    "    *    ':::::'",
+    "          '|'",
+    "       .  / \\  .",
+    "          /   \\",
+  ].join("\\n");
+
   return (
-    <div aria-hidden="true" className="relative hidden h-36 w-44 shrink-0 md:block">
-      <div className="absolute left-5 top-1 h-[86px] w-[116px] border-[5px] border-[#d8d8d8] bg-[#080808] shadow-[7px_7px_0_#555]">
-        <div className="absolute inset-2 flex items-center justify-center border border-[#555] text-3xl font-bold tracking-widest text-white">^_^</div>
-        <div className="absolute -right-[13px] top-2 h-16 w-2 border-y border-r border-[#888]" />
-      </div>
-      <div className="absolute left-0 top-[94px] h-3 w-[126px] bg-[#aaa]" />
-      <div className="absolute left-10 top-[107px] h-3 w-[52px] bg-[#777]" />
-      <div className="absolute left-[132px] top-[97px] h-4 w-10 border-2 border-[#aaa]" />
-      <span className="absolute right-0 top-2 text-3xl">+</span>
-      <span className="absolute left-0 top-12 text-xl text-[#777]">+</span>
-      <span className="absolute right-5 bottom-0 text-xl text-[#777]">·</span>
+    <div aria-label="ASCII illustration of a black hole" role="img" className="black-hole-art hidden shrink-0 md:block">
+      <div className="mb-2 text-right text-[9px] tracking-[.25em] text-[#777]">[ EVENT HORIZON ]</div>
+      <pre className="whitespace-pre text-center text-[9px] leading-[1.25] text-white sm:text-[10px]">{art}</pre>
+      <div className="mt-2 text-center text-[9px] tracking-[.2em] text-[#888]">MASS: ∞ // SPACE-TIME: CURVED</div>
     </div>
   );
 }
@@ -79,7 +87,7 @@ export default function RegisterPage() {
                 Join pospolite. Build your setup. Get access to your account.
               </p>
             </div>
-            <PixelComputer />
+            <BlackHoleAscii />
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
