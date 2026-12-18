@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, UserRound } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
 
 function PixelComputer() {
   return (
@@ -27,9 +28,11 @@ export default function RegisterPage() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    const username = String(data.get("username") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim().toLowerCase();
     const password = String(data.get("password") ?? "");
     const confirmation = String(data.get("confirmation") ?? "");
 
@@ -43,8 +46,31 @@ export default function RegisterPage() {
     }
 
     setBusy(true);
-    setMessage("The form is ready. Account creation will be enabled when authentication is connected.");
-    window.setTimeout(() => setBusy(false), 350);
+    setMessage("");
+    try {
+      const supabase = createClient();
+      const { data: result, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { username },
+          emailRedirectTo: `${window.location.origin}/auth/callback?next=/account`,
+        },
+      });
+
+      if (error) throw error;
+
+      if (result.session) {
+        window.location.assign("/account");
+        return;
+      }
+
+      setMessage("Registration started. Check your email and confirm your address to activate your account.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Registration failed. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
