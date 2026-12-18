@@ -102,3 +102,19 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   .logo-letter, .logo-suffix { animation: none; }
 }
+
+
+.black-hole-art {
+  width: 220px;
+  padding: 10px 8px;
+  border: 1px solid #444;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,.09), transparent 68%);
+  animation: black-hole-pulse 4s ease-in-out infinite;
+}
+@keyframes black-hole-pulse {
+  0%, 100% { opacity: .78; filter: drop-shadow(0 0 0 transparent); }
+  50% { opacity: 1; filter: drop-shadow(0 0 9px rgba(255,255,255,.22)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .black-hole-art { animation: none; }
+}
