@@ -29,7 +29,8 @@ export default function RegisterPage() {
   const [busy, setBusy] = useState(false);
   const [verificationEmail, setVerificationEmail] = useState("");
   const [code, setCode] = useState("");
-  const [verificationStep, setVerificationStep] = useState(false);\n  const [secretOpen, setSecretOpen] = useState(false);
+  const [verificationStep, setVerificationStep] = useState(false);
+  const [secretOpen, setSecretOpen] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -245,7 +246,16 @@ export default function RegisterPage() {
             </div>
           )}
 
-          <div className="mt-6 flex justify-center">\n            <button type="button" onClick={() => setSecretOpen((value) => !value)} className="text-[10px] tracking-[.2em] text-[#777] hover:text-white">[ ? ]</button>\n          </div>\n          {secretOpen && <div className="winter-secret mt-3 px-4 py-3 text-center text-xs leading-6" role="status">\n            <p className="font-bold tracking-[.18em]">SECRET // NORTH_POLE_NODE</p>\n            <p>01110000 01101111 01101100 01111001</p>\n            <p className="text-[#aaa]">You found the hidden winter terminal. Happy holidays, operator.</p>\n          </div>}\n\n          {message && <p role="status" aria-live="polite" className="mt-5 border border-[#555] px-4 py-3 text-xs leading-5 text-[#ddd]">{message}</p>}
+          <div className="mt-6 flex justify-center">
+            <button type="button" onClick={() => setSecretOpen((value) => !value)} className="text-[10px] tracking-[.2em] text-[#777] hover:text-white">[ ? ]</button>
+          </div>
+          {secretOpen && <div className="winter-secret mt-3 px-4 py-3 text-center text-xs leading-6" role="status">
+            <p className="font-bold tracking-[.18em]">SECRET // NORTH_POLE_NODE</p>
+            <p>01110000 01101111 01101100 01111001</p>
+            <p className="text-[#aaa]">You found the hidden winter terminal. Happy holidays, operator.</p>
+          </div>}
+
+          {message && <p role="status" aria-live="polite" className="mt-5 border border-[#555] px-4 py-3 text-xs leading-5 text-[#ddd]">{message}</p>}
 
           {!verificationStep && (
             <>
