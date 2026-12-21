@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, UserRound } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, UserRound, Snowflake } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 function PixelComputer() {
@@ -29,7 +29,7 @@ export default function RegisterPage() {
   const [busy, setBusy] = useState(false);
   const [verificationEmail, setVerificationEmail] = useState("");
   const [code, setCode] = useState("");
-  const [verificationStep, setVerificationStep] = useState(false);
+  const [verificationStep, setVerificationStep] = useState(false);\n  const [secretOpen, setSecretOpen] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -121,7 +121,7 @@ export default function RegisterPage() {
 
   return (
     <main className="flex min-h-screen flex-col px-5 sm:px-7">
-      <header className="flex min-h-[76px] items-center justify-between border-b border-[#777]">
+      <header className="relative z-10 flex min-h-[76px] items-center justify-between border-b border-[#777]">
         <Link href="/register" aria-label="pospolite home" className="logo-mark text-[25px] font-extrabold tracking-[-1.8px] text-white sm:text-[30px]">
           <span className="sr-only">pospolite</span>
           <span aria-hidden="true" className="logo-word">{Array.from("pospolite").map((letter, index) => (
@@ -136,7 +136,7 @@ export default function RegisterPage() {
         <div className="text-xs text-[#aaa] sm:text-sm"><span className="mr-2 inline-block h-2 w-2 bg-white" /> SYSTEM ONLINE</div>
       </header>
 
-      <section id="register" className="flex flex-1 items-center justify-center py-10 sm:py-14">
+      <section id="register" className="relative z-10 flex flex-1 items-center justify-center py-10 sm:py-14">
         <div className="terminal-frame w-full max-w-[975px] px-6 pb-7 pt-8 sm:px-10 sm:pb-8 sm:pt-10 lg:px-12">
           <span className="corner-top-right" />
           <span className="corner-bottom-left" />
@@ -145,12 +145,12 @@ export default function RegisterPage() {
             <>
               <div className="mb-8 flex items-start justify-between gap-5">
                 <div>
-                  <p className="mb-3 text-xs text-[#aaa] sm:text-sm">// account.registration</p>
+                  <p className="mb-3 flex items-center gap-2 text-xs text-[#aaa] sm:text-sm"><Snowflake size={14} /> // winter.release_2026 <span className="winter-tag px-2 py-1 text-[9px]">HOLIDAY BUILD</span></p>
                   <h1 className="text-[clamp(2rem,5vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-2px]">
                     CREATE ACCOUNT<span className="text-[#aaa]">_</span>
                   </h1>
                   <p className="mt-3 max-w-xl text-xs leading-6 text-[#aaa] sm:text-sm">
-                    Join pospolite. Build your setup. Get access to your account.
+                    Winter mode enabled. Build your setup. Stay warm, terminal operator.
                   </p>
                 </div>
                 <PixelComputer />
@@ -245,7 +245,7 @@ export default function RegisterPage() {
             </div>
           )}
 
-          {message && <p role="status" aria-live="polite" className="mt-5 border border-[#555] px-4 py-3 text-xs leading-5 text-[#ddd]">{message}</p>}
+          <div className="mt-6 flex justify-center">\n            <button type="button" onClick={() => setSecretOpen((value) => !value)} className="text-[10px] tracking-[.2em] text-[#777] hover:text-white">[ ? ]</button>\n          </div>\n          {secretOpen && <div className="winter-secret mt-3 px-4 py-3 text-center text-xs leading-6" role="status">\n            <p className="font-bold tracking-[.18em]">SECRET // NORTH_POLE_NODE</p>\n            <p>01110000 01101111 01101100 01111001</p>\n            <p className="text-[#aaa]">You found the hidden winter terminal. Happy holidays, operator.</p>\n          </div>}\n\n          {message && <p role="status" aria-live="polite" className="mt-5 border border-[#555] px-4 py-3 text-xs leading-5 text-[#ddd]">{message}</p>}
 
           {!verificationStep && (
             <>
@@ -264,7 +264,7 @@ export default function RegisterPage() {
       </section>
 
       <footer className="flex min-h-[58px] flex-wrap items-center justify-between gap-3 border-t border-[#777] py-4 text-[10px] text-[#aaa] sm:text-xs">
-        <span>pospolite. © 2026 — all systems operational_</span>
+        <span>pospolite. © 2026 — winter systems operational_</span>
         <div className="flex gap-4"><a className="hover:text-white" href="https://github.com/swittyy/pospolite">[ github ]</a><a className="hover:text-white" href="mailto:support@pospolite.store">[ support ]</a></div>
       </footer>
     </main>
