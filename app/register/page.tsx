@@ -120,7 +120,23 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="flex min-h-screen flex-col px-5 sm:px-7">
+    <main className="relative flex min-h-screen flex-col overflow-hidden px-5 sm:px-7">
+      <div className="winter-lights absolute left-0 right-0 top-0 z-30" aria-hidden="true" />
+      {Array.from({ length: 22 }, (_, index) => (
+        <span
+          key={index}
+          className="snowflake"
+          aria-hidden="true"
+          style={{
+            left: `${(index * 37) % 100}%`,
+            animationDelay: `${(index % 9) * -1.7}s`,
+            animationDuration: `${12 + (index % 7) * 2}s`,
+            fontSize: `${10 + (index % 4) * 4}px`,
+          }}
+        >
+          {index % 3 === 0 ? "❄" : "✳"}
+        </span>
+      ))}
       <header className="relative z-10 flex min-h-[76px] items-center justify-between border-b border-[#777]">
         <Link href="/register" aria-label="pospolite home" className="logo-mark text-[25px] font-extrabold tracking-[-1.8px] text-white sm:text-[30px]">
           <span className="sr-only">pospolite</span>
@@ -145,12 +161,12 @@ export default function RegisterPage() {
             <>
               <div className="mb-8 flex items-start justify-between gap-5">
                 <div>
-                  <p className="mb-3 flex items-center gap-2 text-xs text-[#aaa] sm:text-sm"><Snowflake size={14} /> // winter.release_2026 <span className="winter-tag px-2 py-1 text-[9px]">HOLIDAY BUILD</span></p>
+                  <p className="mb-3 flex flex-wrap items-center gap-2 text-xs text-[#aaa] sm:text-sm"><Snowflake size={14} /> // winter.release_2026 <span className="winter-tag px-2 py-1 text-[9px]">HOLIDAY BUILD</span><span className="text-white">✦ season greetings ✦</span></p>
                   <h1 className="text-[clamp(2rem,5vw,3.2rem)] font-extrabold leading-[1.05] tracking-[-2px]">
                     CREATE ACCOUNT<span className="text-[#aaa]">_</span>
                   </h1>
                   <p className="mt-3 max-w-xl text-xs leading-6 text-[#aaa] sm:text-sm">
-                    Winter mode enabled. Build your setup. Stay warm, terminal operator.
+                    Winter mode enabled. Build your setup. Stay warm, terminal operator. <span className="text-white">❄</span>
                   </p>
                 </div>
                 <PixelComputer />
