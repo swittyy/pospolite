@@ -13,25 +13,55 @@
 * { box-sizing: border-box; }
 html { min-height: 100%; background: var(--bg); }
 body {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse 75% 65% at 15% 15%, rgba(52,105,168,.38), transparent 68%),
-    radial-gradient(ellipse 60% 70% at 85% 75%, rgba(36,72,126,.38), transparent 70%),
-    radial-gradient(ellipse 45% 45% at 70% 8%, rgba(100,143,190,.18), transparent 72%),
-    repeating-linear-gradient(0deg, rgba(160,190,225,.035) 0 1px, transparent 1px 48px),
-    repeating-linear-gradient(90deg, rgba(160,190,225,.035) 0 1px, transparent 1px 48px);
-  background-size: 160% 160%, 170% 170%, 180% 180%, 48px 48px, 48px 48px;
-  background-position: 0% 0%, 100% 100%, 50% 0%, center, center;
-  animation: ambient-background 28s ease-in-out infinite alternate;
+    repeating-linear-gradient(0deg, rgba(160,190,225,.04) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, rgba(160,190,225,.04) 0 1px, transparent 1px 48px);
+  background-size: 48px 48px, 48px 48px;
   color: var(--white);
   font-family: "JetBrains Mono", monospace;
 }
-@keyframes ambient-background {
-  0% { background-position: 0% 0%, 100% 100%, 50% 0%, center, center; }
-  50% { background-position: 35% 45%, 65% 55%, 80% 35%, center, center; }
-  100% { background-position: 100% 70%, 0% 20%, 15% 100%, center, center; }
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: -24%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 34% 30% at 18% 24%, rgba(66,137,218,.48), transparent 72%),
+    radial-gradient(ellipse 38% 34% at 78% 72%, rgba(45,91,165,.48), transparent 72%),
+    radial-gradient(ellipse 26% 24% at 66% 16%, rgba(126,174,230,.28), transparent 74%),
+    radial-gradient(ellipse 24% 30% at 34% 82%, rgba(35,108,174,.22), transparent 74%);
+  background-size: 125% 125%, 135% 135%, 120% 120%, 140% 140%;
+  background-position: 0% 0%, 100% 100%, 70% 0%, 0% 100%;
+  filter: blur(28px) saturate(125%);
+  opacity: .92;
+  transform: scale(1);
+  animation: ambient-orbs 19s cubic-bezier(.45,0,.25,1) infinite alternate;
+}
+@keyframes ambient-orbs {
+  0% {
+    background-position: 0% 0%, 100% 100%, 70% 0%, 0% 100%;
+    transform: scale(1) translate3d(-1.5%, -1%, 0);
+    filter: blur(28px) saturate(120%);
+    opacity: .78;
+  }
+  50% {
+    background-position: 48% 34%, 52% 62%, 100% 48%, 32% 54%;
+    transform: scale(1.055) translate3d(1.5%, 1%, 0);
+    filter: blur(36px) saturate(145%);
+    opacity: 1;
+  }
+  100% {
+    background-position: 100% 72%, 0% 18%, 12% 100%, 100% 0%;
+    transform: scale(1.02) translate3d(-.5%, 1.5%, 0);
+    filter: blur(30px) saturate(130%);
+    opacity: .86;
+  }
 }
 
 button, input { font: inherit; }
@@ -88,7 +118,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .nav-link:hover { color: white; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-  body { animation: none; }
+  body::before { animation: none; }
 }
 
 .logo-mark { display: inline-flex; align-items: baseline; }
