@@ -630,3 +630,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .glass-register { animation: none; }
   .void-entry__content.is-exiting { animation-duration: .01ms; }
 }
+
+
+/* POSPOLITE // registration form full-width action */
+.glass-register__submit {
+  grid-column: 1 / -1;
+}
