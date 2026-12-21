@@ -114,11 +114,16 @@ export default function RegisterPage() {
           </span>
         ))}
       </div>
-      <header className="glass-header relative z-10 mt-4 flex min-h-[76px] items-center">
-        <Link href="/register" aria-label="pospolite home" className="logo-mark text-[25px] font-extrabold tracking-[-1.8px] sm:text-[30px]">
+      <header className="glass-header relative z-10 mt-4 flex min-h-[76px] items-center justify-between gap-4">
+        <Link href="/register" aria-label="pospolite home" className="logo-mark shrink-0 text-[25px] font-extrabold tracking-[-1.8px] sm:text-[30px]">
           <span className="sr-only">pospolite</span>
           <span aria-hidden="true" className="logo-word">pospolite</span>
         </Link>
+        <nav className="flex items-center gap-3 text-[10px] sm:gap-6 sm:text-[13px]">
+          <Link className="nav-link whitespace-nowrap" href="/register">[ home ]</Link>
+          <a className="nav-link whitespace-nowrap" href="#register">[ create account ]</a>
+          <a className="nav-link whitespace-nowrap" href="mailto:support@pospolite.store">[ contact ]</a>
+        </nav>
       </header>
 
       <section id="register" className="relative z-10 flex flex-1 items-center justify-center py-10 sm:py-14">
