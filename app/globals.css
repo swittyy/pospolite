@@ -502,3 +502,131 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .glass-register__field input,
   .glass-register__submit { transition: none; }
 }
+
+
+/* POSPOLITE // wider glass card + seamless entrance */
+.void-entry__content.is-exiting {
+  animation: void-content-exit .6s cubic-bezier(.65, 0, .35, 1) forwards;
+}
+@keyframes void-content-exit {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+  45% { opacity: .72; transform: translate3d(0, -8px, 0) scale(.985); filter: blur(2px); }
+  100% { opacity: 0; transform: translate3d(0, -22px, 0) scale(.955); filter: blur(12px); }
+}
+.registration-placeholder {
+  perspective: 1200px;
+}
+.glass-register {
+  width: min(100%, 920px);
+  padding: clamp(24px, 3.5vw, 38px) clamp(26px, 4.5vw, 54px);
+  border-radius: 30px;
+  transform-origin: center;
+  animation: glass-card-arrive 1.05s cubic-bezier(.16, 1, .3, 1) both;
+}
+.glass-register__eyebrow {
+  margin-bottom: 24px;
+}
+.glass-register__body {
+  display: grid;
+  grid-template-columns: minmax(230px, .82fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: clamp(30px, 5vw, 66px);
+}
+.glass-register__heading {
+  margin: 0;
+}
+.glass-register__heading h1 {
+  font-size: clamp(2.45rem, 5vw, 4rem);
+}
+.glass-register__description {
+  max-width: 230px;
+  line-height: 1.65;
+}
+.glass-register__form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 15px 13px;
+}
+.glass-register__field--wide {
+  grid-column: 1 / -1;
+}
+.glass-register__field input {
+  height: 48px;
+}
+.glass-register__submit {
+  min-height: 48px;
+  margin: 0;
+}
+.glass-register__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(207, 225, 248, .1);
+}
+.glass-register__login {
+  margin: 0;
+  text-align: left;
+}
+.glass-register__footer {
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+@keyframes glass-card-arrive {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 38px, 0) scale(.94) rotateX(5deg);
+    filter: blur(14px);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.008) rotateX(0);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotateX(0);
+    filter: blur(0);
+  }
+}
+@media (max-width: 720px) {
+  .glass-register__body {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .glass-register__heading h1 {
+    font-size: clamp(2.3rem, 10vw, 3.25rem);
+  }
+  .glass-register__description {
+    max-width: none;
+  }
+}
+@media (max-width: 520px) {
+  .glass-register {
+    border-radius: 23px;
+    padding: 25px 21px;
+  }
+  .glass-register__form {
+    grid-template-columns: 1fr;
+  }
+  .glass-register__field--wide {
+    grid-column: auto;
+  }
+  .glass-register__bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .glass-register__footer {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-register { animation: none; }
+  .void-entry__content.is-exiting { animation-duration: .01ms; }
+}
