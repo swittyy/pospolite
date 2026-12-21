@@ -636,3 +636,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .glass-register__submit {
   grid-column: 1 / -1;
 }
+
+
+/* Center registration call-to-action */
+.glass-register__submit {
+  justify-content: center;
+}
