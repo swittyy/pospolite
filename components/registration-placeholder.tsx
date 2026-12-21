@@ -24,9 +24,13 @@ export default function RegistrationPlaceholder() {
             <span>EMAIL ADDRESS</span>
             <input name="email" type="email" autoComplete="email" placeholder="you@example.com" />
           </label>
-          <label className="glass-register__field glass-register__field--wide">
+          <label className="glass-register__field">
             <span>PASSWORD</span>
             <input name="password" type="password" autoComplete="new-password" placeholder="Create a password" />
+          </label>
+          <label className="glass-register__field">
+            <span>CONFIRM PASSWORD</span>
+            <input name="confirmPassword" type="password" autoComplete="new-password" placeholder="Repeat your password" />
           </label>
           <button className="glass-register__submit" type="button">
             CREATE ACCOUNT <span aria-hidden="true">↗</span>
