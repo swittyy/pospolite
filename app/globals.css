@@ -264,3 +264,59 @@ button, a { -webkit-tap-highlight-color: transparent; }
   }
   .void-entry__button { transition: none; }
 }
+
+
+/* POSPOLITE // in-page screen transition */
+.void-entry__content {
+  will-change: opacity, transform, filter;
+}
+.void-entry__content.is-exiting {
+  animation: void-content-exit .38s cubic-bezier(.4, 0, .7, .2) forwards;
+  pointer-events: none;
+}
+.registration-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  text-align: center;
+  animation: registration-arrive .9s cubic-bezier(.16, 1, .3, 1) both;
+}
+.registration-placeholder__title {
+  opacity: 1;
+  transform: none;
+  animation: none;
+  font-size: clamp(1.8rem, 6vw, 4.5rem);
+}
+@keyframes void-content-exit {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+    filter: blur(7px);
+  }
+}
+@keyframes registration-arrive {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .void-entry__content.is-exiting,
+  .registration-placeholder {
+    animation: none;
+  }
+  .void-entry__content.is-exiting {
+    opacity: 0;
+  }
+  .registration-placeholder {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
