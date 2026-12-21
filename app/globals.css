@@ -103,3 +103,34 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .logo-letter, .logo-suffix { animation: none; }
 }
 
+
+/* WINTER TERMINAL // seasonal layer */
+.winter-lights {
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #eee 0 7px, transparent 7px 18px);
+  box-shadow: 0 0 9px rgba(255,255,255,.25);
+  animation: light-shimmer 3s ease-in-out infinite;
+}
+.snowflake {
+  position: fixed; top: -12px; z-index: 20; pointer-events: none;
+  color: rgba(255,255,255,.78); text-shadow: 0 0 8px rgba(255,255,255,.45);
+  animation: snow-fall linear infinite;
+}
+@keyframes snow-fall {
+  0% { transform: translate3d(0,-5vh,0) rotate(0); opacity: 0; }
+  12% { opacity: .8; }
+  88% { opacity: .8; }
+  100% { transform: translate3d(35px,110vh,0) rotate(240deg); opacity: 0; }
+}
+@keyframes light-shimmer {
+  0%,100% { opacity: .55; filter: brightness(.8); }
+  50% { opacity: 1; filter: brightness(1.5); }
+}
+.winter-tag { border: 1px solid #666; color: #ddd; letter-spacing: .16em; }
+.winter-secret {
+  border: 1px dashed #777; background: #080808; color: #ddd;
+  box-shadow: 5px 5px 0 rgba(255,255,255,.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowflake, .winter-lights { animation: none !important; }
+}
