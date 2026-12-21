@@ -33,7 +33,7 @@ export default function RegistrationPlaceholder() {
             <input name="confirmPassword" type="password" autoComplete="new-password" placeholder="Repeat your password" />
           </label>
           <button className="glass-register__submit" type="button">
-            CREATE ACCOUNT <span aria-hidden="true">↗</span>
+            CREATE ACCOUNT
           </button>
         </form>
       </div>
