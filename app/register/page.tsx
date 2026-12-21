@@ -28,7 +28,6 @@ export default function RegisterPage() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [verificationEmail, setVerificationEmail] = useState("");
-  const [code, setCode] = useState("");
   const [verificationStep, setVerificationStep] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -55,7 +54,10 @@ export default function RegisterPage() {
       const { data: result, error } = await supabase.auth.signUp({
         email,
         password,
-        options: { data: { username } },
+        options: {
+          data: { username },
+          emailRedirectTo: `${window.location.origin}/auth/callback?next=/account`,
+        },
       });
 
       if (error) throw error;
@@ -67,34 +69,9 @@ export default function RegisterPage() {
 
       setVerificationEmail(email);
       setVerificationStep(true);
-      setMessage("A six-digit confirmation code has been sent to your email.");
+      setMessage("Please verify your email. We sent you a confirmation link.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Registration failed. Please try again.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function handleVerify(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!/^\d{6}$/.test(code)) {
-      setMessage("Enter the six-digit code from your email.");
-      return;
-    }
-
-    setBusy(true);
-    setMessage("");
-    try {
-      const supabase = createClient();
-      const { error } = await supabase.auth.verifyOtp({
-        email: verificationEmail,
-        token: code,
-        type: "email",
-      });
-      if (error) throw error;
-      window.location.assign("/account");
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "The code is invalid or expired. Try again.");
     } finally {
       setBusy(false);
     }
@@ -110,8 +87,7 @@ export default function RegisterPage() {
         email: verificationEmail,
       });
       if (error) throw error;
-      setMessage("A new confirmation code has been sent. Check your inbox.");
-      setCode("");
+      setMessage("A new verification email has been sent. Check your inbox.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not resend the code. Please try again later.");
     } finally {
@@ -224,39 +200,20 @@ export default function RegisterPage() {
               </div>
               <p className="mb-3 text-xs text-[#aaa] sm:text-sm">// account.email_verification</p>
               <h1 className="text-[clamp(2rem,5vw,3rem)] font-extrabold leading-tight tracking-[-2px]">
-                CHECK YOUR EMAIL<span className="text-[#aaa]">_</span>
+                VERIFY YOUR EMAIL<span className="text-[#aaa]">_</span>
               </h1>
               <p className="mb-2 mt-4 text-xs leading-6 text-[#aaa] sm:text-sm">
-                We sent a 6-digit confirmation code to
+                We sent a verification link to:
               </p>
-              <p className="mb-8 break-all text-sm font-bold text-white">{verificationEmail}</p>
+              <p className="mb-5 break-all text-sm font-bold text-white">{verificationEmail}</p>
+              <p className="mb-8 text-xs leading-6 text-[#aaa] sm:text-sm">
+                Open your inbox and click the link to verify your email address. After verification, you will be redirected to your account.
+              </p>
 
-              <form onSubmit={handleVerify} className="space-y-5">
-                <label htmlFor="verification-code" className="block text-left text-sm">Verification code</label>
-                <input
-                  className="field text-center text-2xl font-bold tracking-[0.65em]"
-                  id="verification-code"
-                  name="code"
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  pattern="[0-9]{6}"
-                  maxLength={6}
-                  value={code}
-                  onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))}
-                  placeholder="000000"
-                  aria-label="Six-digit email verification code"
-                  required
-                />
-                <button type="submit" disabled={busy || code.length !== 6} className="register-button flex items-center justify-center gap-3 px-4 text-sm font-bold tracking-wide">
-                  {busy ? "[ VERIFYING... ]" : "[ VERIFY EMAIL ]"} <ArrowRight size={17} />
-                </button>
-              </form>
-
-              <button type="button" onClick={handleResend} disabled={busy} className="mt-6 text-xs text-[#aaa] underline underline-offset-4 hover:text-white disabled:opacity-50">
-                RESEND CODE
+              <button type="button" onClick={handleResend} disabled={busy} className="text-xs text-[#aaa] underline underline-offset-4 hover:text-white disabled:opacity-50">
+                {busy ? "SENDING..." : "RESEND VERIFICATION EMAIL"}
               </button>
-              <button type="button" onClick={() => { setVerificationStep(false); setCode(""); setMessage(""); }} className="mt-4 block w-full text-xs text-[#777] hover:text-white">
+              <button type="button" onClick={() => { setVerificationStep(false); setMessage(""); }} className="mt-4 block w-full text-xs text-[#777] hover:text-white">
                 ← BACK TO REGISTRATION
               </button>
             </div>
