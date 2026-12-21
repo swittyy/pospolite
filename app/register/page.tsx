@@ -114,19 +114,11 @@ export default function RegisterPage() {
           </span>
         ))}
       </div>
-      <header className="relative z-10 flex min-h-[76px] items-center justify-between border-b border-[#777]">
-        <Link href="/register" aria-label="pospolite home" className="logo-mark text-[25px] font-extrabold tracking-[-1.8px] text-white sm:text-[30px]">
+      <header className="glass-header relative z-10 mt-4 flex min-h-[76px] items-center">
+        <Link href="/register" aria-label="pospolite home" className="logo-mark text-[25px] font-extrabold tracking-[-1.8px] sm:text-[30px]">
           <span className="sr-only">pospolite</span>
-          <span aria-hidden="true" className="logo-word">{Array.from("pospolite").map((letter, index) => (
-            <span key={index} className="logo-letter" style={{ animationDelay: `${index * 75}ms` }}>{letter}</span>
-          ))}</span><span className="logo-suffix text-[#aaa]">._</span>
+          <span aria-hidden="true" className="logo-word">pospolite</span>
         </Link>
-        <nav className="hidden items-center gap-8 text-[13px] md:flex">
-          <Link className="nav-link" href="/register">[ home ]</Link>
-          <a className="nav-link" href="#register">[ create account ]</a>
-          <a className="nav-link" href="mailto:support@pospolite.store">[ contact ]</a>
-        </nav>
-        <div className="text-xs text-[#aaa] sm:text-sm"><span className="mr-2 inline-block h-2 w-2 bg-white" /> SYSTEM ONLINE</div>
       </header>
 
       <section id="register" className="relative z-10 flex flex-1 items-center justify-center py-10 sm:py-14">
