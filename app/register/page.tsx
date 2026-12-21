@@ -122,21 +122,22 @@ export default function RegisterPage() {
   return (
     <main className="relative flex min-h-screen flex-col overflow-hidden px-5 sm:px-7">
       <div className="winter-lights absolute left-0 right-0 top-0 z-30" aria-hidden="true" />
-      {Array.from({ length: 22 }, (_, index) => (
-        <span
-          key={index}
-          className="snowflake"
-          aria-hidden="true"
-          style={{
-            left: `${(index * 37) % 100}%`,
-            animationDelay: `${(index % 9) * -1.7}s`,
-            animationDuration: `${12 + (index % 7) * 2}s`,
-            fontSize: `${10 + (index % 4) * 4}px`,
-          }}
-        >
-          {index % 3 === 0 ? "❄" : "✳"}
-        </span>
-      ))}
+      <div className="winter-snow-layer" aria-hidden="true">
+        {Array.from({ length: 22 }, (_, index) => (
+          <span
+            key={index}
+            className="snowflake"
+            style={{
+              left: `${(index * 37) % 100}%`,
+              animationDelay: `${(index % 9) * -1.7}s`,
+              animationDuration: `${14 + (index % 7) * 2}s`,
+              fontSize: `${7 + (index % 4) * 2}px`,
+            }}
+          >
+            {index % 3 === 0 ? "❄" : "✳"}
+          </span>
+        ))}
+      </div>
       <header className="relative z-10 flex min-h-[76px] items-center justify-between border-b border-[#777]">
         <Link href="/register" aria-label="pospolite home" className="logo-mark text-[25px] font-extrabold tracking-[-1.8px] text-white sm:text-[30px]">
           <span className="sr-only">pospolite</span>
