@@ -131,7 +131,7 @@ export default function RegisterPage() {
               left: `${(index * 37) % 100}%`,
               animationDelay: `${(index % 9) * -1.7}s`,
               animationDuration: `${14 + (index % 7) * 2}s`,
-              fontSize: `${7 + (index % 4) * 2}px`,
+              fontSize: `${9 + (index % 4) * 2}px`,
             }}
           >
             {index % 3 === 0 ? "❄" : "✳"}
