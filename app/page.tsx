@@ -13,7 +13,7 @@ export default function Home() {
 
     const transitionTimer = window.setTimeout(() => {
       setScreen("registration");
-    }, 420);
+    }, 620);
 
     return () => window.clearTimeout(transitionTimer);
   }, [screen]);
